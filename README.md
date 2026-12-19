@@ -57,17 +57,6 @@ Catatan implementasi: Strassen membutuhkan *n* berupa pangkat 2. Untuk *n* lain,
 
 Matriks A dan B dibangkitkan otomatis berisi 0/1 acak (kepadatan 30%, seed tetap sehingga hasil dapat diulang).
 
-## Struktur Proyek
-```
-
-## Catatan Kode
-
-- `StandardMultiply` (iteratif): tiga loop, hasil langsung dijumlahkan ke `c[i][j]`.
-- `StrassenMultiply(a, b, n, threshold)` (rekursif): divide (4 kuadran), conquer (P1 sampai P7), combine (C11 sampai C22). Bila `n <= threshold`, memakai `StandardMultiply`.
-- `Rekursif` memberi padding nol agar n menjadi pangkat 2, lalu memanggil `StrassenMultiply`.
-- Fungsi algoritma tidak memakai fungsi bawaan `copy`, `len`, atau `append` (penyalinan dengan perulangan manual). Satu-satunya fungsi bawaan yang tersisa adalah `make` di `NewMatrix` untuk mengalokasikan memori.
-- Endpoint: `/api/run?n=..&th=..&it=1&re=1` (tambah pengukuran), `/api/history` (lihat histori), `/api/reset` (hapus histori).
-
 ## Contoh Hasil Pengukuran
 
 Hasil di bawah diambil pada satu komputer (rata-rata beberapa kali jalan). Angka di perangkat lain akan berbeda, tetapi pola perbandingannya serupa. Dengan threshold 64 (hibrid), Strassen mendekati atau menyamai waktu iteratif pada n = 256; coba sendiri lewat kolom threshold.
